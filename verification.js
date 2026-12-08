@@ -1,9 +1,12 @@
 function verifyUserInput(input, menuLimit) {
   const inputCode = Number(input.trim())
-  if (typeof inputCode !== "number" || inputCode.isNaN()) {
+  if (input.trim() === "") {
+    return false
+  } else if (typeof inputCode !== "number" || inputCode.isNaN()) {
     return false
   } else if(inputCode <= 0 || inputCode >= menuLimit) {
     return false
+  } else {
+    return true
   }
-  return true
 }
