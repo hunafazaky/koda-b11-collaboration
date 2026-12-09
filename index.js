@@ -35,7 +35,7 @@ do {
 
   switch (selection) {
     case 1:
-      menuSelection(menuCategories);
+      menuSelection(menuCategories, rl);
       break;
     case 2:
       const result = await cart(cartItems, prompt, rl);

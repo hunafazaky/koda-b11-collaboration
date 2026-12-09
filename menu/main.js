@@ -1,7 +1,6 @@
-import {createInterface} from "node:readline";
 import {cartItems} from "../data/items.js";
 
-const userAnswer = (question) =>{
+const userAnswer = (question, rl) =>{
     return new Promise(resolve => {
         rl.question(question,(answer) => {
             resolve(answer);
@@ -22,16 +21,20 @@ const addToCart = (obj,quantity)=>{
 
 
 //showMenu is expected as a function and data is an array ex. (menuCategories[index].key)
-const menuSelection= async(showMenu,data)=>{
+const menuSelection= async(data, rl)=>{
     let show = true
     let open = true
     let str = 0
     let stp = 10
     
     while(show){
-        showMenu(data)
+        const newData = {}  
+        data.forEach((item, index) => {
+          newData[index + 1] = Object.keys(item)
+        })
+        console.table(newData)
         console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, data.length)} dari ${data.length} item]`);
-            let answer = (await userAnswer("Pilih menu pilihan anda : ")).trim().toLowerCase()
+            let answer = (await userAnswer("Pilih menu pilihan anda : ", rl)).trim().toLowerCase()
     
             if(answer == "keluar"){
                 open = false
@@ -50,11 +53,11 @@ const menuSelection= async(showMenu,data)=>{
             }else{
                 const itemSelect = data[Number(answer)-1]
                 if(itemSelect){
-                    const quan = parseInt(await userAnswer("Masukan jumlah item : "))
+                    const quan = parseInt(await userAnswer("Masukan jumlah item : ", rl))
                     if(quan>0){
                         addToCart(itemSelect, quan)
                         console.log("Berhasil ditambahkan ke Keranjang")
-                        const cont = (await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ")).trim().toLowerCase()
+                        const cont = (await userAnswer("Apakah ingin lanjut berbelanja ? (ya/tidak) : ", rl)).trim().toLowerCase()
                         if(cont === "tidak"|| cont === 't'){
                             open = false
                         }
